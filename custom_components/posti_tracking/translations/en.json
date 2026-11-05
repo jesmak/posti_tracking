@@ -1,0 +1,153 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "OmaPosti",
+        "description": "Log in to OmaPosti. Authentication happens in your own browser with your bank or Mobiilivarmenne. Posti doesn't allow logging in with a user name and password.",
+        "data": {
+          "method": "Authentication method"
+        }
+      },
+      "authenticate": {
+        "title": "OmaPosti",
+        "description": "1. Open [the authentication page]({url}) and authenticate.\n2. When the authentication is done, your browser ends up on a page that will most likely show an error. That is the expected result and not a problem. Copy the full address of the page you ended up on from the browser's address bar and paste it here.\n\nNothing is sent to Home Assistant other than the address you paste. You authenticate only in your own browser, and neither Home Assistant nor this integration has any visibility into the details you enter.\n\nAfter the login, Home Assistant keeps a device key that keeps you logged in. [What that means for security]({security_url}).",
+        "data": {
+          "address": "Address"
+        },
+        "data_description": {
+          "address": "The address your browser ended up on. It should look like {return_address}"
+        }
+      },
+      "settings": {
+        "title": "Settings",
+        "description": "Logged in as {account}.",
+        "data": {
+          "language": "Language",
+          "prioritize_undelivered": "Undelivered packages first",
+          "max_shipments": "Maximum number of incoming packages",
+          "max_outgoing_shipments": "Maximum number of sent packages",
+          "stale_shipment_day_limit": "Days until undelivered packages are hidden",
+          "completed_shipment_day_shown": "Days until delivered packages are hidden",
+          "pickup_code": "Pickup code"
+        },
+        "data_description": {
+          "language": "Language of the package event descriptions.",
+          "prioritize_undelivered": "When there are more packages than the maximum, undelivered ones are listed before delivered ones.",
+          "max_shipments": "How many incoming packages the sensor lists. Set it to 0 to leave incoming packages out altogether, from the counts and events too.",
+          "max_outgoing_shipments": "How many sent packages the sensor lists. Set it to 0 to leave sent packages out altogether, from the counts and events too.",
+          "stale_shipment_day_limit": "Counted from the package's latest event. Some packages stay in delivery for good.",
+          "completed_shipment_day_shown": "Counted from the delivery. Packages returned to the sender count as delivered.",
+          "pickup_code": "A code for collecting the package, and if you like a QR code to show at a service point. Off by default as this is sensitive data."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Log in again as {username}",
+        "description": "Posti does not accept the saved login. Log in again with the same OmaPosti account. In the next steps you authenticate in your own browser with either your bank or Mobiilivarmenne."
+      },
+      "reconfigure": {
+        "title": "Posti package tracking",
+        "description": "Settings of {username}.",
+        "data": {
+          "language": "Language",
+          "prioritize_undelivered": "Undelivered packages first",
+          "max_shipments": "Maximum number of incoming packages",
+          "max_outgoing_shipments": "Maximum number of sent packages",
+          "stale_shipment_day_limit": "Days until undelivered packages are hidden",
+          "completed_shipment_day_shown": "Days until delivered packages are hidden",
+          "pickup_code": "Pickup code"
+        },
+        "data_description": {
+          "language": "Language of the package event descriptions.",
+          "prioritize_undelivered": "When there are more packages than the maximum, undelivered ones are listed before delivered ones.",
+          "max_shipments": "How many incoming packages the sensor lists. Set it to 0 to leave incoming packages out altogether, from the counts and events too.",
+          "max_outgoing_shipments": "How many sent packages the sensor lists. Set it to 0 to leave sent packages out altogether, from the counts and events too.",
+          "stale_shipment_day_limit": "Counted from the package's latest event. Some packages stay in delivery for good.",
+          "completed_shipment_day_shown": "Counted from the delivery. Packages returned to the sender count as delivered.",
+          "pickup_code": "A code for collecting the package, and if you like a QR code to show at a service point."
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Posti didn't accept the authentication. Choose a method and try again.",
+      "cannot_connect": "Posti couldn't be reached. Try again in a moment.",
+      "invalid_address": "The address isn't in the right format. After authenticating, copy the full address from the address bar.",
+      "device_failed": "Posti didn't accept Home Assistant as a device, or the login had expired. Log in again.",
+      "no_account": "Posti's login didn't say which account it is. Log in again."
+    },
+    "abort": {
+      "already_configured": "This account has already been added.",
+      "cannot_connect": "Posti couldn't be reached. Try again in a moment.",
+      "reauth_successful": "Logged in again. The packages are updated in a moment.",
+      "reconfigure_successful": "Settings saved.",
+      "wrong_account": "The login was made with a different OmaPosti account than the current configuration. Log in with the same account, or add the other account separately."
+    }
+  },
+  "selector": {
+    "language": {
+      "options": {
+        "fi": "Suomi",
+        "en": "English"
+      }
+    },
+    "method": {
+      "options": {
+        "mobileid": "Mobiilivarmenne",
+        "aktia": "Aktia",
+        "danske": "Danske Bank",
+        "nordea": "Nordea",
+        "omasp": "Oma Säästöpankki",
+        "op": "OP",
+        "pop": "POP Pankki",
+        "spankki": "S-Pankki",
+        "saastopankki": "Säästöpankki",
+        "alandsbanken": "Ålandsbanken",
+        "htid": "hightrust.id",
+        "hst": "ID card"
+      }
+    },
+    "pickup_code": {
+      "options": {
+        "none": "Don't add",
+        "code": "Add",
+        "code_and_qr": "Add with a QR code"
+      }
+    }
+  },
+  "entity": {
+    "event": {
+      "package": {
+        "name": "Package",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "new_package": "New package",
+              "moved": "Moved",
+              "ready_for_pickup": "Ready for pickup",
+              "delivered": "Delivered",
+              "returned": "Returned to sender"
+            }
+          }
+        }
+      }
+    },
+    "sensor": {
+      "on_the_way": {
+        "name": "Incoming on the way"
+      },
+      "ready_for_pickup": {
+        "name": "Incoming ready for pickup"
+      },
+      "outgoing_on_the_way": {
+        "name": "Sent on the way"
+      },
+      "outgoing_ready_for_pickup": {
+        "name": "Sent ready for pickup"
+      }
+    }
+  },
+  "device": {
+    "account": {
+      "name": "Posti ({username})"
+    }
+  }
+}

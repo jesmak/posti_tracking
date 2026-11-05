@@ -1,0 +1,26 @@
+{
+  "entity": {
+    "sensor": {
+      "packages": {
+        "default": "mdi:package"
+      },
+      "on_the_way": {
+        "default": "mdi:package-variant-closed"
+      },
+      "ready_for_pickup": {
+        "default": "mdi:package-down"
+      },
+      "outgoing_on_the_way": {
+        "default": "mdi:package-up"
+      },
+      "outgoing_ready_for_pickup": {
+        "default": "mdi:package-variant-closed-check"
+      }
+    },
+    "event": {
+      "package": {
+        "default": "mdi:package-variant"
+      }
+    }
+  }
+}
