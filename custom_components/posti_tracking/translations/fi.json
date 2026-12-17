@@ -33,8 +33,8 @@
         "data_description": {
           "language": "Kieli, jolla pakettien tapahtumat kuvataan.",
           "prioritize_undelivered": "Kun paketteja on enemmän kuin enimmäismäärä, toimittamattomat näytetään ennen toimitettuja.",
-          "max_shipments": "Montako saapuvaa pakettia sensori listaa. Aseta arvoksi nolla jättääksesi saapuvat paketit kokonaan pois, myös laskureista ja tapahtumista.",
-          "max_outgoing_shipments": "Montako lähetettyä pakettia sensori listaa. Aseta arvoksi nolla jättääksesi lähetetyt paketit kokonaan pois, myös laskureista ja tapahtumista.",
+          "max_shipments": "Montako saapuvaa pakettia anturi listaa. Aseta arvoksi nolla jättääksesi saapuvat paketit kokonaan pois, myös laskureista ja tapahtumista.",
+          "max_outgoing_shipments": "Montako lähetettyä pakettia anturi listaa. Aseta arvoksi nolla jättääksesi lähetetyt paketit kokonaan pois, myös laskureista ja tapahtumista.",
           "stale_shipment_day_limit": "Lasketaan paketin viimeisimmästä tapahtumasta. Jotkin paketit jäävät jakeluun pysyvästi.",
           "completed_shipment_day_shown": "Lasketaan toimituksesta. Lähettäjälle palautetut paketit lasketaan toimitetuiksi.",
           "pickup_code": "Koodi paketin noutamista varten, ja halutessasi QR-koodi palvelupisteessä näytettäväksi. Oletuksena pois päältä, koska tieto on arkaluontoista."
@@ -59,8 +59,8 @@
         "data_description": {
           "language": "Kieli, jolla pakettien tapahtumat kuvataan.",
           "prioritize_undelivered": "Kun paketteja on enemmän kuin enimmäismäärä, toimittamattomat näytetään ennen toimitettuja.",
-          "max_shipments": "Montako saapuvaa pakettia sensori listaa. Aseta arvoksi nolla jättääksesi saapuvat paketit kokonaan pois, myös laskureista ja tapahtumista.",
-          "max_outgoing_shipments": "Montako lähetettyä pakettia sensori listaa. Aseta arvoksi nolla jättääksesi lähetetyt paketit kokonaan pois, myös laskureista ja tapahtumista.",
+          "max_shipments": "Montako saapuvaa pakettia anturi listaa. Aseta arvoksi nolla jättääksesi saapuvat paketit kokonaan pois, myös laskureista ja tapahtumista.",
+          "max_outgoing_shipments": "Montako lähetettyä pakettia anturi listaa. Aseta arvoksi nolla jättääksesi lähetetyt paketit kokonaan pois, myös laskureista ja tapahtumista.",
           "stale_shipment_day_limit": "Lasketaan paketin viimeisimmästä tapahtumasta. Jotkin paketit jäävät jakeluun pysyvästi.",
           "completed_shipment_day_shown": "Lasketaan toimituksesta. Lähettäjälle palautetut paketit lasketaan toimitetuiksi.",
           "pickup_code": "Koodi paketin noutamista varten, ja halutessasi QR-koodi palvelupisteessä näytettäväksi."
