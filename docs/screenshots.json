@@ -1,6 +1,6 @@
 {
     "clock": "2026-10-14T12:00:00+03:00",
-    "resources": ["https://raw.githubusercontent.com/jesmak/package-tracker-card/main/dist/package-tracker-card.js"],
+    "resources": ["../../hass-cards/package-tracker-card/dist/package-tracker-card.js"],
     "states": {
         "sensor.posti_matti_meikalainen_example_com": {
             "state": "2026-10-14T06:41:00+00:00",
@@ -160,6 +160,7 @@
                             { "type": "tile", "entity": "sensor.posti_matti_meikalainen_example_com_packages_ready_for_pickup" },
                             {
                                 "type": "custom:package-tracker-card",
+                                "list_rows": 8,
                                 "title": "Packages",
                                 "entity": "sensor.posti_matti_meikalainen_example_com",
                                 "pickup_code": "always"
