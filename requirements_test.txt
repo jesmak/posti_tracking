@@ -1,2 +1,4 @@
 pytest-homeassistant
+# habluetooth 10 has no recover_adapter, which the tests of Home Assistant 2026.12.3 still need
+habluetooth<10
 ruff
