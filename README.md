@@ -294,6 +294,17 @@ The integration's texts are in `custom_components/posti_tracking/translations/`,
 its language code, such as `en.json` and `fi.json`. To add a language, copy `en.json` to the new language's code and
 translate the values.
 
+| Language | State      |
+| -------- | ---------- |
+| English  | Up to date |
+| Finnish  | Up to date |
+| German   | Up to date |
+
+A language that is up to date has every text of the latest release. One that matches an older version was complete for
+that version, and shows the texts added or changed since then in English, or as they were. A translation is accepted
+when it has every text `en.json` has, and it brings its language up to date. The table is updated at each release, so
+leave it as it is in a pull request.
+
 ## Development
 
 Requires Python 3.14, the version the current Home Assistant needs.
