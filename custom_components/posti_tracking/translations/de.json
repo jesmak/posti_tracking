@@ -1,0 +1,153 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "title": "OmaPosti",
+                "description": "Melde dich bei OmaPosti an. Du bestätigst deine Identität in deinem eigenen Browser über deine Bank oder Mobiilivarmenne. Posti erlaubt keine Anmeldung mit Benutzername und Passwort.",
+                "data": {
+                    "method": "Anmeldemethode"
+                }
+            },
+            "authenticate": {
+                "title": "OmaPosti",
+                "description": "1. Öffne [die Anmeldeseite]({url}) und bestätige deine Identität.\n2. Danach leitet dich dein Browser auf eine Seite weiter, die wahrscheinlich einen Fehler anzeigt. Das ist normal. Kopiere die vollständige Adresse dieser Seite aus der Adressleiste deines Browsers und füge sie hier ein.\n\nNur die eingefügte Adresse wird an Home Assistant gesendet. Du bestätigst deine Identität in deinem eigenen Browser. Weder Home Assistant noch diese Integration können deine dort eingegebenen Daten sehen.\n\nNach der Anmeldung speichert Home Assistant einen Geräteschlüssel, damit du angemeldet bleibst. [Was das für die Sicherheit bedeutet]({security_url}).",
+                "data": {
+                    "address": "Adresse"
+                },
+                "data_description": {
+                    "address": "Adresse, zu der dein Browser weitergeleitet wurde. Sie sollte so aussehen: {return_address}"
+                }
+            },
+            "settings": {
+                "title": "Einstellungen",
+                "description": "Angemeldet als {account}.",
+                "data": {
+                    "language": "Sprache",
+                    "prioritize_undelivered": "Noch nicht zugestellte Pakete zuerst",
+                    "max_shipments": "Maximale Anzahl eingehender Pakete",
+                    "max_outgoing_shipments": "Maximale Anzahl versendeter Pakete",
+                    "stale_shipment_day_limit": "Tage bis zum Ausblenden nicht zugestellter Pakete",
+                    "completed_shipment_day_shown": "Tage bis zum Ausblenden zugestellter Pakete",
+                    "pickup_code": "Abholcode"
+                },
+                "data_description": {
+                    "language": "Sprache der Beschreibungen im Sendungsverlauf.",
+                    "prioritize_undelivered": "Wenn die Anzahl der Pakete das Maximum überschreitet, werden noch nicht zugestellte Pakete zuerst aufgeführt.",
+                    "max_shipments": "Anzahl der eingehenden Pakete in der Sensorliste. Bei 0 werden eingehende Pakete auch bei der Zählung und in den Ereignissen nicht berücksichtigt.",
+                    "max_outgoing_shipments": "Anzahl der versendeten Pakete in der Sensorliste. Bei 0 werden versendete Pakete auch bei der Zählung und in den Ereignissen nicht berücksichtigt.",
+                    "stale_shipment_day_limit": "Gezählt ab dem letzten Ereignis im Sendungsverlauf. Manche Pakete bleiben dauerhaft im Status „In Zustellung“.",
+                    "completed_shipment_day_shown": "Gezählt ab der Zustellung. An den Absender zurückgeschickte Pakete gelten als zugestellt.",
+                    "pickup_code": "Ein Code zur Abholung des Pakets, auf Wunsch mit QR-Code zum Vorzeigen in der Filiale. Da es sich um sensible Daten handelt, ist diese Option standardmäßig deaktiviert."
+                }
+            },
+            "reauth_confirm": {
+                "title": "Erneut als {username} anmelden",
+                "description": "Posti akzeptiert die gespeicherte Anmeldung nicht mehr. Melde dich erneut mit demselben OmaPosti-Konto an. In den nächsten Schritten bestätigst du deine Identität in deinem Browser über deine Bank oder Mobiilivarmenne."
+            },
+            "reconfigure": {
+                "title": "Posti-Sendungsverfolgung",
+                "description": "Einstellungen für {username}.",
+                "data": {
+                    "language": "Sprache",
+                    "prioritize_undelivered": "Noch nicht zugestellte Pakete zuerst",
+                    "max_shipments": "Maximale Anzahl eingehender Pakete",
+                    "max_outgoing_shipments": "Maximale Anzahl versendeter Pakete",
+                    "stale_shipment_day_limit": "Tage bis zum Ausblenden nicht zugestellter Pakete",
+                    "completed_shipment_day_shown": "Tage bis zum Ausblenden zugestellter Pakete",
+                    "pickup_code": "Abholcode"
+                },
+                "data_description": {
+                    "language": "Sprache der Beschreibungen im Sendungsverlauf.",
+                    "prioritize_undelivered": "Wenn die Anzahl der Pakete das Maximum überschreitet, werden noch nicht zugestellte Pakete zuerst aufgeführt.",
+                    "max_shipments": "Anzahl der eingehenden Pakete in der Sensorliste. Bei 0 werden eingehende Pakete auch bei der Zählung und in den Ereignissen nicht berücksichtigt.",
+                    "max_outgoing_shipments": "Anzahl der versendeten Pakete in der Sensorliste. Bei 0 werden versendete Pakete auch bei der Zählung und in den Ereignissen nicht berücksichtigt.",
+                    "stale_shipment_day_limit": "Gezählt ab dem letzten Ereignis im Sendungsverlauf. Manche Pakete bleiben dauerhaft im Status „In Zustellung“.",
+                    "completed_shipment_day_shown": "Gezählt ab der Zustellung. An den Absender zurückgeschickte Pakete gelten als zugestellt.",
+                    "pickup_code": "Ein Code zur Abholung des Pakets, auf Wunsch mit QR-Code zum Vorzeigen in der Filiale."
+                }
+            }
+        },
+        "error": {
+            "invalid_auth": "Posti hat die Anmeldung abgelehnt. Wähle eine Methode und versuche es erneut.",
+            "cannot_connect": "Posti ist nicht erreichbar. Versuche es gleich noch einmal.",
+            "invalid_address": "Die Adresse hat das falsche Format. Kopiere nach der Anmeldung die vollständige Adresse aus der Adressleiste.",
+            "device_failed": "Posti hat Home Assistant nicht als Gerät akzeptiert oder die Anmeldung ist abgelaufen. Melde dich erneut an.",
+            "no_account": "Posti hat bei der Anmeldung keine Kontokennung übermittelt. Melde dich erneut an."
+        },
+        "abort": {
+            "already_configured": "Dieses Konto wurde bereits hinzugefügt.",
+            "cannot_connect": "Posti ist nicht erreichbar. Versuche es gleich noch einmal.",
+            "reauth_successful": "Erneut angemeldet. Die Pakete werden in Kürze aktualisiert.",
+            "reconfigure_successful": "Einstellungen gespeichert.",
+            "wrong_account": "Du hast dich mit einem anderen OmaPosti-Konto angemeldet als dem eingerichteten. Melde dich mit demselben Konto an oder füge das andere Konto separat hinzu."
+        }
+    },
+    "selector": {
+        "language": {
+            "options": {
+                "fi": "Finnisch",
+                "en": "Englisch"
+            }
+        },
+        "method": {
+            "options": {
+                "mobileid": "Mobiilivarmenne",
+                "aktia": "Aktia",
+                "danske": "Danske Bank",
+                "nordea": "Nordea",
+                "omasp": "Oma Säästöpankki",
+                "op": "OP",
+                "pop": "POP Pankki",
+                "spankki": "S-Pankki",
+                "saastopankki": "Säästöpankki",
+                "alandsbanken": "Ålandsbanken",
+                "htid": "hightrust.id",
+                "hst": "Personalausweis"
+            }
+        },
+        "pickup_code": {
+            "options": {
+                "none": "Nicht hinzufügen",
+                "code": "Hinzufügen",
+                "code_and_qr": "Mit QR-Code hinzufügen"
+            }
+        }
+    },
+    "entity": {
+        "event": {
+            "package": {
+                "name": "Paket",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "new_package": "Neues Paket",
+                            "moved": "Weitertransportiert",
+                            "ready_for_pickup": "Abholbereit",
+                            "delivered": "Zugestellt",
+                            "returned": "An Absender zurückgeschickt"
+                        }
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "on_the_way": {
+                "name": "Eingehend und unterwegs"
+            },
+            "ready_for_pickup": {
+                "name": "Eingehend und abholbereit"
+            },
+            "outgoing_on_the_way": {
+                "name": "Versendet und unterwegs"
+            },
+            "outgoing_ready_for_pickup": {
+                "name": "Versendet und abholbereit"
+            }
+        }
+    },
+    "device": {
+        "account": {
+            "name": "Posti ({username})"
+        }
+    }
+}
